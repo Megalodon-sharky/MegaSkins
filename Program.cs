@@ -20,6 +20,18 @@ builder.Services.AddHttpClient(HttpClients.ElyBy, client =>
     client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 });
 
+builder.Services.AddHttpClient(HttpClients.TLauncher, client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+});
+
+builder.Services.AddHttpClient(HttpClients.SkMedix, client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("sklauncher/3.2");
+});
+
 builder.Services.AddHttpClient(HttpClients.Textures, client =>
 {
     client.Timeout = TimeSpan.FromSeconds(15);
@@ -30,6 +42,8 @@ builder.Services.AddHttpClient(HttpClients.Textures, client =>
 // Mojang is primary; Ely.by covers names that only exist there.
 builder.Services.AddSingleton<ISkinSource, MojangService>();
 builder.Services.AddSingleton<ISkinSource, ElyByService>();
+builder.Services.AddSingleton<ISkinSource, TLauncherService>();
+builder.Services.AddSingleton<ISkinSource, SkMedixService>();
 builder.Services.AddSingleton<ISkinService, SkinService>();
 
 builder.Services.AddScoped<IImageProcessingService, ImageProcessingService>();
